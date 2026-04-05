@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Group Quiz</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#f2f2f2;
+  text-align:center;
+  padding:20px;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  max-width:420px;
+  margin:auto;
+  box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+button{
+  width:100%;
+  padding:16px;
+  margin:10px 0;
+  font-size:20px;
+  border:none;
+  border-radius:12px;
+  background:#4CAF50;
+  color:white;
+}
+
+.score{
+  font-size:22px;
+  margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2 id="question">Question</h2>
+<div class="score">Score: <span id="score">0</span></div>
+
+<button onclick="answer(0)" id="a0"></button>
+<button onclick="answer(1)" id="a1"></button>
+<button onclick="answer(2)" id="a2"></button>
+<button onclick="answer(3)" id="a3"></button>
+
+<h3 id="result"></h3>
+<button onclick="next()">Next Question</button>
+</div>
+
+<script>
+let score=0;
+let current=0;
+
+const quiz=[
+{q:"Group of Lions?",a:["Pride","Pack","Herd","Flock"],c:0},
+{q:"Group of Crows?",a:["Army","Murder","Gang","Band"],c:1},
+{q:"Group of Wolves?",a:["Pack","School","Mob","Pride"],c:0},
+{q:"Group of Fish?",a:["Swarm","Flock","School","Herd"],c:2},
+{q:"Group of Owls?",a:["Parliament","Team","Gang","Crew"],c:0}
+];
+
+function load(){
+document.getElementById("question").innerText=quiz[current].q;
+for(let i=0;i<4;i++){
+document.getElementById("a"+i).innerText=quiz[current].a[i];
+}
+document.getElementById("result").innerText="";
+}
+
+function answer(i){
+if(i==quiz[current].c){
+score++;
+document.getElementById("result").innerText="Correct!";
+}else{
+document.getElementById("result").innerText="Wrong!";
+}
+document.getElementById("score").innerText=score;
+}
+
+function next(){
+current++;
+if(current>=quiz.length) current=0;
+load();
+}
+
+load();
+</script>
+
+</body>
+</html>
